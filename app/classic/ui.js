@@ -11,9 +11,11 @@ import {invaders} from './arcade/invaders.js';
 import {starswarm} from './arcade/starswarm.js';
 import {brickwall} from './arcade/brickwall.js';
 import {missile} from './arcade/missile.js';
+import {labyrinth,openMaze} from './arcade/labyrinth.js';
 import {cpuMove} from './cpu.js';
-// The arcade games for one player. They keep nothing but a best score, and start from nothing every time they are picked.
-const SOLO=[invaders,starswarm,brickwall,missile];
+// Every solo game starts fresh. Only scored games keep a best score.
+const SOLO=[invaders,starswarm,brickwall,missile,labyrinth];
+let mazeGame=null;
 let solo=null;
 
 const KEY='between-us-classic';
@@ -131,13 +133,13 @@ function openList(){
 }
 // An arcade game for one: the whole screen under the name of the app, like Tennis, with no second phone and nothing kept but the best score.
 function startSolo(G){
- if(host.following())return;
+ if(host.following()||(G===labyrinth&&mazeGame))return;
  home();clearTimeout(settleTimer);clearTimeout(cpuTimer);pick=fresh=null;stopCourts();
- solo=G;host.show();
+ stopSolo();solo=G;host.show();
  $('classic-view').classList.add('ball');
  for(const id in COURTS)$(COURTS[id].stage).hidden=true;
- $('arc-stage').hidden=false;
- machine.open(G);
+ if(G===labyrinth)mazeGame=openMaze($('classic-view'),()=>$('sheet').open);
+ else{$('arc-stage').hidden=false;machine.open(G);}
  nameInHeader(G.name);
 }
 // While an arcade game is on screen, the header shows that game's name in arcade lettering in place of the words Between Us.
@@ -149,7 +151,7 @@ function nameInHeader(name){
  mark.querySelector('.arc-title')?.remove();
  if(name){mark.append(pixelTitle(name));words.hidden=true;}else words.hidden=false;
 }
-function stopSolo(){if(!solo)return;solo=null;machine.stop();$('arc-stage').hidden=true;nameInHeader(null);}
+function stopSolo(){if(!solo)return;solo=null;mazeGame?.stop();mazeGame=null;machine.stop();$('arc-stage').hidden=true;nameInHeader(null);}
 // Picking the game that is under way returns to it. Picking a finished one starts its next round. Another game starts from nothing.
 function start(id){
  const G=gameById(id);if(!G||host.following())return;
@@ -765,7 +767,7 @@ for(const id in COURTS)$(COURTS[id].canvas).addEventListener('click',()=>{if(!re
 // and for a live game, whose two links live in the app's menu: is one showing, the list of other games, and the way out.
 // Start over, from the app's menu: this game begins again from nothing, with the score at 0 to 0. The other phone sees it too.
 function startOver(){
- if(solo&&shown()){machine.restart();return;}
+ if(solo&&shown()){(mazeGame||machine).restart();return;}
  if(!store||!shown()||!host)return;
  const G=gameById(store.game);
  if(G.live){if(!(remote&&seat()!==1))COURTS[store.game].court.restart();return;}
@@ -774,4 +776,4 @@ function startOver(){
  store={...store,state:G.create(0),scores:[0,0],starter:0};
  save();render();changed();
 }
-export function classicGames(app){host=app;return {open:openList,code:openCode,follow,ball:liveShown,solo:()=>!!solo&&shown(),others:()=>{if(host&&!remote)openList();},leave:leaveGame,rules:openRules,setup:openStart,restart:startOver,phones:()=>!solo&&!!store&&!store.cpu&&(!liveShown()||store.state.mode==='phones')};}
+export function classicGames(app){host=app;return {open:openList,code:openCode,follow,ball:liveShown,solo:()=>!!solo&&shown(),maze:()=>mazeGame,others:()=>{if(host&&!remote)openList();},leave:leaveGame,rules:openRules,setup:openStart,restart:startOver,phones:()=>!solo&&!!store&&!store.cpu&&(!liveShown()||store.state.mode==='phones')};}
