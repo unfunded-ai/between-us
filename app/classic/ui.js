@@ -12,9 +12,10 @@ import {starswarm} from './arcade/starswarm.js';
 import {brickwall} from './arcade/brickwall.js';
 import {missile} from './arcade/missile.js';
 import {labyrinth,openMaze} from './arcade/labyrinth.js';
+import {pinball,openPinball} from './arcade/pinball.js';
 import {cpuMove} from './cpu.js';
 // Every solo game starts fresh. Only scored games keep a best score.
-const SOLO=[invaders,starswarm,brickwall,missile,labyrinth];
+const SOLO=[invaders,starswarm,brickwall,missile,labyrinth,pinball];
 let mazeGame=null;
 let solo=null;
 
@@ -133,12 +134,12 @@ function openList(){
 }
 // An arcade game for one: the whole screen under the name of the app, like Tennis, with no second phone and nothing kept but the best score.
 function startSolo(G){
- if(host.following()||(G===labyrinth&&mazeGame))return;
+ if(host.following()||((G===labyrinth||G===pinball)&&mazeGame))return;
  home();clearTimeout(settleTimer);clearTimeout(cpuTimer);pick=fresh=null;stopCourts();
  stopSolo();solo=G;host.show();
  $('classic-view').classList.add('ball');
  for(const id in COURTS)$(COURTS[id].stage).hidden=true;
- if(G===labyrinth)mazeGame=openMaze($('classic-view'),()=>$('sheet').open);
+ if(G===labyrinth||G===pinball)mazeGame=(G===labyrinth?openMaze:openPinball)($('classic-view'),()=>$('sheet').open);
  else{$('arc-stage').hidden=false;machine.open(G);}
  nameInHeader(G.name);
 }

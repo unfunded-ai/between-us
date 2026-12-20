@@ -24,7 +24,7 @@ Nothing to install. Play it right now at [unfunded.ai/between-us/try](https://un
 - **A clock, if you want one.** Untimed, thirty seconds, one, two or three minutes.
 - **Mystery for two.** Four cases, five chapters each. Each phone holds different clues, so you have to talk.
 - **Games for two.** Tic tac toe, four in a row, dots and boxes, memory pairs, sticks and battleships. On one phone, on two, or against the computer on three levels. Tennis and air hockey too.
-- **Arcade, for one.** Five games with four levels each. Four keep your best score. In Labyrinth, tilt your phone to roll the ball into the ring. Tap Cheat mode to see the route. You can also drag on the board or use arrow keys.
+- **Arcade, for one.** Six games: four classic arcade games with four levels each, Labyrinth and Pinball. In Labyrinth, tilt your phone to roll the ball into the ring. Tap Cheat mode to see the route, or drag on the board or use arrow keys. Pinball has two tables, Rocket Club and Orbital, with a flipper under each thumb. Every game keeps your best.
 - **Brain gym.** One hundred and fifty puzzles on three levels, each with two hints and then the answer.
 
 No account, no ads, no tracking, no subscription. When two phones share a game, only the card or the board and the players' names pass through the relay for that game, and they are deleted afterwards.

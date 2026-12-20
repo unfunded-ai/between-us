@@ -123,7 +123,7 @@ function openSample(label,ids){
  // Above the sample: the word Example, small and in italics, so nobody takes the sample for the card they are about to play.
  card.className='sample-card';example.className='sample-example';example.textContent='Example';kind.className='sample-kind';text.className='sample-text';card.append(example,kind,text);body.append(card);
  // Classic games is not a deck of cards: its sample is a small board and the names of the games.
- if(!ids){example.remove();kind.textContent='Small games for one or two';card.insertAdjacentHTML('beforeend',BOARD_ART);text.textContent='Tic tac toe, four in a row, dots and boxes, memory pairs, sticks, Battleships, Tennis, Air hockey, Alien rows, Star swarm, Brick wall, City shield and Labyrinth.';text.classList.add('small');return;}
+ if(!ids){example.remove();kind.textContent='Small games for one or two';card.insertAdjacentHTML('beforeend',BOARD_ART);text.textContent='Tic tac toe, four in a row, dots and boxes, memory pairs, sticks, Battleships, Tennis, Air hockey, Alien rows, Star swarm, Brick wall, City shield, Labyrinth and Pinball.';text.classList.add('small');return;}
  // Mystery for two: its sample is one clue from a case.
  if(ids==='mystery'){kind.textContent='A clue from a case';text.textContent='“I carried glasses through the back room at 9:40. The blue painting was still there.”';return;}
  // Brain gym: its sample is one puzzle in words.
@@ -553,10 +553,10 @@ function openMenu(){
  if(follow&&ball){body.append(button('Leave this game',()=>{closeSheet();classic.leave();}));return;}
  // An arcade game for one player: Start over, Rules, the other classic games and the way out.
  if(!follow&&inClassic&&classic.solo()){
-  body.append(first(classic.maze()?'Restart maze':'Start over',()=>{closeSheet();classic.restart();}));
+  body.append(first(classic.maze()?(classic.maze().restartLabel??'Restart maze'):'Start over',()=>{closeSheet();classic.restart();}));
   if(classic.maze())body.append(classic.maze().routes(closeSheet));
   body.append(button('Rules',()=>classic.rules()));
-  body.append(button('Other arcade & classic games',()=>classic.others()),button('List of games',()=>confirmAction('Leave this game?',classic.maze()?'Your place in the maze will be lost.':'The score is not kept. Your best score is.',()=>{classic.leave();showStep('cards');},'List of games')));
+  body.append(button('Other arcade & classic games',()=>classic.others()),button('List of games',()=>confirmAction('Leave this game?',classic.maze()?(classic.maze().leaveNote??'Your place in the maze will be lost.'):'The score is not kept. Your best score is.',()=>{classic.leave();showStep('cards');},'List of games')));
   return;
  }
  if(!follow&&inClassic){
