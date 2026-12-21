@@ -243,7 +243,8 @@ function sticks(L){
   }else if(take){
    if(![...keys].some(k=>!start.has(k))&&fits(keys))return loose===p.moves?L.win():L.say(`Right idea, but take away exactly ${n}.`);
   }else if(!loose&&fits(keys))return moved<=p.moves?L.win():L.say(`That works, but it took ${WORDS[moved]||moved} moves. Only ${n} allowed.`);
-  L.say(!moved?'':take?`Taken away ${moved} of ${p.moves}`:moved>p.moves?`Moved ${moved}. Only ${n} allowed.`:`Moved ${moved} of ${p.moves}`);
+  const used=take?loose===p.moves:!loose&&moved===p.moves;
+  L.say(!moved?'':used?'Not quite. Tap Put it back and try again.':take?`Taken away ${moved} of ${p.moves}`:moved>p.moves?`Moved ${moved}. Only ${n} allowed.`:`Moved ${moved} of ${p.moves}`);
  }
  table(svg,{pieces,reach:21,locked:()=>L.phase!=='play',lift,spots,
   land(pc,spot){if(spot)lay(pc,spot);else if(take)pc.el.classList.add('off');check();}});
@@ -293,7 +294,7 @@ function coins(L){
   if(L.phase!=='play')return;
   const loose=pieces.filter(x=>!x.key).length,moved=R.movedCount(start,keys);
   if(!loose&&R.coinsOk([...keys],p.target))return moved<=p.moves?L.win():L.say(`That is the shape, but it took ${WORDS[moved]||moved} moves. Only ${WORDS[p.moves]} allowed.`);
-  L.say(!moved?'':moved>p.moves?`Moved ${moved}. Only ${WORDS[p.moves]} allowed.`:`Moved ${moved} of ${p.moves}`);
+  L.say(!moved?'':!loose&&moved===p.moves?'Not quite. Tap Put it back and try again.':moved>p.moves?`Moved ${moved}. Only ${WORDS[p.moves]} allowed.`:`Moved ${moved} of ${p.moves}`);
  }
  const lift=pc=>{if(pc.key){keys.delete(pc.key);pc.key=null;}pc.el.classList.remove('glow');};
  table(svg,{pieces,reach:DIA*.62,locked:()=>L.phase!=='play',lift,

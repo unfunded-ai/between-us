@@ -1023,7 +1023,7 @@ export default [
     "id": "som-171",
     "category": "someday",
     "q": "Is there a physical challenge you would like to set yourself, large or small?",
-    "follow": "Would you tell people beforehand or only afterwards?"
+    "follow": "Would you tell people beforehand or only afterward?"
   },
   {
     "id": "som-172",

@@ -146,7 +146,13 @@ function showStep(step){
  $('resume').hidden=!data.game;document.querySelector('#setup-footer .footer-links').hidden=cards;
  $('setup-view').scrollTo(0,0);
 }
-$('to-cards').onclick=()=>showStep('cards');$('to-players').onclick=()=>showStep('players');
+// A custom time that is out of range is caught here, on the page where it is typed, so the message shows beside it.
+function timeOK(){
+ const t=draft.answerSeconds,bad=customTime&&($('custom-minutes').value.trim()===''||!Number.isFinite(t)||t<0||(t>0&&t<15)||t>1800);
+ $('setup-error').textContent=bad?'Type 0 for Untimed, or a time from 0.25 (15 seconds) to 30 minutes.':'';$('setup-error').hidden=!bad;
+ if(bad)$('custom-minutes').focus();return !bad;
+}
+$('to-cards').onclick=()=>{if(timeOK())showStep('cards');};$('to-players').onclick=()=>showStep('players');
 function renderSetup(){
  for(const b of $('player-count').children)b.setAttribute('aria-pressed',String(Number(b.dataset.count)===draft.players.length));
  $('player-names').replaceChildren();
@@ -311,13 +317,13 @@ async function startOver(){
 async function beginGame(e){
  e?.preventDefault();if(busy||!catalog.length)return;
  // Return on the keyboard while still on the first page moves on to the cards page.
- if($('step-cards').hidden){showStep('cards');return;}
+ if($('step-cards').hidden){if(timeOK())showStep('cards');return;}
  if(!draft.categories.length){
   const body=sheet('Choose your game');body.append(copy('Pick at least one kind of card before you begin.'));
   actionRow(body,[['OK',()=>{closeSheet();$('categories').scrollIntoView({block:'center',behavior:'smooth'});},true]]);return;
  }
  try{
-  if(customTime&&(!Number.isFinite(draft.answerSeconds)||draft.answerSeconds<0||(draft.answerSeconds>0&&draft.answerSeconds<15)||draft.answerSeconds>1800))throw Error('Enter 0 for no timer, or a time between ¼ minute and 30 minutes.');
+  if(customTime&&(!Number.isFinite(draft.answerSeconds)||draft.answerSeconds<0||(draft.answerSeconds>0&&draft.answerSeconds<15)||draft.answerSeconds>1800))throw Error('Type 0 for Untimed, or a time from 0.25 (15 seconds) to 30 minutes.');
   data.game=createGame([...catalog,...data.own],draft,data.recent);
   data.settings=structuredClone(data.game.settings);persist();closeSheet();busy=true;renderGame();unlockAudio();
   await shuffleDeck(deckLayers);
@@ -636,8 +642,9 @@ function openSettings(){
   const b=button(label,()=>{custom=seconds==='custom';if(custom){minutes.value=String(current()/60||3);paint();minutes.focus();}else{apply(seconds);paint();}},'');
   b.dataset.seconds=String(seconds);grid.append(b);
  }
- minutes.addEventListener('input',()=>{const seconds=Math.round(Number(minutes.value)*60);if(minutes.value!==''&&Number.isFinite(seconds)&&(seconds===0||(seconds>=15&&seconds<=1800)))apply(seconds);});
- body.append(subhead('Time to answer'),grid,customRow,copy('The new time counts from the next card. A timer that is already running keeps its time.'));
+ const timeNote=document.createElement('p');timeNote.className='form-error';timeNote.hidden=true;timeNote.textContent='Type 0 for Untimed, or a time from 0.25 (15 seconds) to 30 minutes.';
+ minutes.addEventListener('input',()=>{const seconds=Math.round(Number(minutes.value)*60),ok=minutes.value!==''&&Number.isFinite(seconds)&&(seconds===0||(seconds>=15&&seconds<=1800));timeNote.hidden=ok;if(ok)apply(seconds);});
+ body.append(subhead('Time to answer'),grid,customRow,timeNote,copy('The new time counts from the next card. A timer that is already running keeps its time.'));
  paint();
  body.append(copy('Guess my answer can be selected when you start a new game.'));
 }

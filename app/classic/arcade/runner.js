@@ -32,6 +32,7 @@ export function arcade({canvas,slider,fire,levels,startOver,over,result,again,co
 
  // ---- Drawing helpers, in units ----
  const g={
+  get waiting(){return waiting;},
   get W(){return W;},get L(){return L;},
   clear(){ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);},
   block(x,y,w,h,c){if(c)ctx.fillStyle=c;const X=Math.round(x*u),Y=Math.round(y*u);ctx.fillRect(X,Y,Math.max(1,Math.round((x+w)*u)-X),Math.max(1,Math.round((y+h)*u)-Y));},

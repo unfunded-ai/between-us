@@ -164,7 +164,7 @@ export const starswarm={
   if(st.dead<=0&&st.pause<=0){g.sprite(FIGHTER,st.px,py,WHITE);if(st.dual)g.sprite(FIGHTER,st.px+11,py,WHITE);}
   for(const s of st.shots)g.block(s.x,s.y,1,4,WHITE);
   for(const b of st.bombs)g.block(b.x,b.y,1,2.5,LIGHT);
-  if(st.banner>0)g.text(`Stage ${st.stage}`,W/2,L*.55,9,WHITE);
+  if(st.banner>0&&!g.waiting)g.text(`Stage ${st.stage}`,W/2,L*.55,9,WHITE);
   if(st.pause>0)g.text('Stage cleared',W/2,L*.55,9,WHITE);
  }
 };

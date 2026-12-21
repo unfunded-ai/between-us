@@ -124,9 +124,9 @@ export const missile={
   for(const c of st.cities)g.sprite(c.up?CITY:RUBBLE,c.x,ground-4,c.up?WHITE:'#4a4a4a');
   // The crosshair.
   const a=st.aim;
-  g.block(a.x-4,a.y-.35,3,.7,WHITE);g.block(a.x+1,a.y-.35,3,.7,WHITE);g.block(a.x-.35,a.y-4,.7,3,WHITE);g.block(a.x-.35,a.y+1,.7,3,WHITE);
-  if(st.banner>0&&!st.bonus)g.text(`Wave ${st.wave}`,W/2,L*.42,9,WHITE);
-  if(st.bonus){const b=st.bonus;
+  if(!g.waiting){g.block(a.x-4,a.y-.35,3,.7,WHITE);g.block(a.x+1,a.y-.35,3,.7,WHITE);g.block(a.x-.35,a.y-4,.7,3,WHITE);g.block(a.x-.35,a.y+1,.7,3,WHITE);}
+  if(st.banner>0&&!st.bonus&&!g.waiting)g.text(`Wave ${st.wave}`,W/2,L*.42,9,WHITE);
+  if(st.bonus&&!st.over){const b=st.bonus;
    g.text('Bonus',W/2,L*.36,9,WHITE);
    g.text(`${b.ammo} missiles · ${b.cities} cities`,W/2,L*.36+12,5.5,LIGHT);
    if(b.m>1)g.text(`×${b.m}`,W/2,L*.36+21,5.5,GREY);}

@@ -254,7 +254,7 @@ export function hockeyRink({canvas,over,result,again,code,send,toast,covered}){
   const disc=(x,y,r,colour)=>{ctx.fillStyle=colour;ctx.beginPath();ctx.arc(x*u,y*v,r*u,0,Math.PI*2);ctx.fill();};
   const mallet=m=>{disc(m.x,m.y,MALLET,WHITE);disc(m.x,m.y,MALLET*23/32,'#000');disc(m.x,m.y,MALLET*20/32,WHITE);disc(m.x,m.y,MALLET*12/32,'#000');disc(m.x,m.y,MALLET*9/32,WHITE);};
   if(S.puck&&!(S.phase==='pause'&&S.timer>PAUSE-350))disc(S.puck.x+S.slip.x,S.puck.y+S.slip.y,PUCK,WHITE);
-  mallet(S.far);mallet(S.mallet);
+  if(S.phase!=='over'){mallet(S.far);mallet(S.mallet);}
  }
  function showOver(on){
   if(over.hidden===!on)return;

@@ -38,7 +38,7 @@ const questions = [
   ["Can you respect someone whose central beliefs you strongly disagree with?", "What behaviour would make that respect possible?"],
   ["When does giving someone another chance become unfair to someone else?", "Whose needs tend to get overlooked in that decision?"],
   ["Is there a difference between a lie that protects privacy and a lie that hides wrongdoing?", "Where would you draw the line in a close relationship?"],
-  ["What is something legal that you still consider wrong?", "Would you want a rule against it, or a change in people's judgement?"],
+  ["What is something legal that you still consider wrong?", "Would you want a rule against it, or a change in people's judgment?"],
   ["How much of a person's good fortune belongs to luck?", "Does your answer change how you think about generosity?"],
   ["What should a community offer people who cannot give much back?", "What kind of contribution do we tend to overlook?"],
   ["When have you felt responsible for a place rather than just someone living in it?", "What made you start caring about what happened there?"],
@@ -68,7 +68,7 @@ const questions = [
   ["What should money make easier, and what can it never settle?", "Has having more or less money changed either answer?"],
   ["When is choosing an easier life a wise decision?", "What would keep that choice from becoming a smaller life?"],
   ["Do you owe the world the use of a talent you happen to have?", "Would your answer change if using it made you unhappy?"],
-  ["What kind of recognition would actually mean something to you?", "Whose judgement would make that recognition worth having?"],
+  ["What kind of recognition would actually mean something to you?", "Whose judgment would make that recognition worth having?"],
   ["How much can a person change and still feel like the same person?", "What has stayed constant through your own changes?"],
   ["Which freedom matters most in your everyday life?", "When did you first realise you could lose it?"],
   ["Is being understood more important to you than being agreed with?", "How can you tell when someone understands you but disagrees?"],
@@ -91,7 +91,7 @@ const questions = [
   ["What would you protect for its own sake, even if people got no benefit from it?", "Why does its existence matter to you?"],
   ["What makes someone wise rather than simply well informed?", "Who has shown you that difference in practice?"],
   ["When do you trust a feeling before you can explain it?", "How do you check whether it is insight or an old fear?"],
-  ["What is a good reason to withhold judgement?", "When does waiting to judge become avoiding a responsibility?"],
+  ["What is a good reason to withhold judgment?", "When does waiting to judge become avoiding a responsibility?"],
   ["Do you find confidence convincing, or does it make you want to ask more questions?", "What makes a confident person trustworthy to you?"],
   ["What do you consider worth being wrong about in public?", "What would help you admit the mistake without retreating from the subject?"],
   ["How certain do you need to be before you repeat a story about somebody else?", "Does it matter whether the story makes them look good?"],
@@ -198,7 +198,7 @@ const questions = [
   ["Does a person need to travel to understand the world?", "What have you understood only by staying put?"],
   ["Is silence between two people a comfort or something to be fixed?", "With whom is silence easiest for you?"],
   ["Is being a grown-up something you become, or something you pretend until it sticks?", "In which part of life are you still pretending?"],
-  ["Do you think the world is getting better or worse?", "What are you looking at when you make that judgement?"]
+  ["Do you think the world is getting better or worse?", "What are you looking at when you make that judgment?"]
 ];
 
 export default questions.map(([q, follow], index) => ({

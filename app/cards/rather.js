@@ -189,7 +189,7 @@ export default [
     "id": "wyr-032",
     "category": "rather",
     "q": "Would you rather laugh helplessly at a funeral or cry helplessly at a child's birthday party?",
-    "follow": "How would you explain yourself afterwards?"
+    "follow": "How would you explain yourself afterward?"
   },
   {
     "id": "wyr-033",
@@ -230,7 +230,7 @@ export default [
   {
     "id": "wyr-039",
     "category": "rather",
-    "q": "Would you rather have good luck and poor judgement or good judgement and poor luck?",
+    "q": "Would you rather have good luck and poor judgment or good judgment and poor luck?",
     "follow": "Which have you had more of so far?"
   },
   {
@@ -735,7 +735,7 @@ export default [
     "id": "wyr-123",
     "category": "rather",
     "q": "Would you rather be generous and sometimes taken advantage of or careful and sometimes thought mean?",
-    "follow": "Which mistake sits easier with you afterwards?"
+    "follow": "Which mistake sits easier with you afterward?"
   },
   {
     "id": "wyr-124",
