@@ -647,6 +647,7 @@ function openSettings(){
  body.append(subhead('Time to answer'),grid,customRow,timeNote,copy('The new time counts from the next card. A timer that is already running keeps its time.'));
  paint();
  body.append(copy('Guess my answer can be selected when you start a new game.'));
+ const made=copy('Made by '),site=document.createElement('a');made.className='copy credit';site.href='https://unfunded.ai/';site.target='_blank';site.rel='noopener';site.textContent='unfunded.ai';made.append(site);body.append(made);   // only here in Settings, never on a card or the first screen
 }
 function exportBackup(){
  persist();
@@ -794,6 +795,8 @@ if(data.share){const room=data.share;data.share=null;stopRoom(room);}
 // The card game from an earlier opening is let go too. Closing the app and opening it again is a clean start: no Resume link.
 data.game=null;
 data.settings=structuredClone(defaults);persist();showSetup();$('begin').disabled=true;
+// unfunded.ai counts openings: the game asks for one empty address, and nothing about you or your game is in it. A copy anywhere else counts nothing.
+try{if(self===top&&/(^|\.)unfunded\.ai$/.test(location.hostname))new Image().src='/opened/between-us';}catch{}
 try{
  catalog=(await import('./catalog.js')).default;
  const latest=new Map(catalog.map(c=>[c.id,c])),fresh=c=>latest.has(c?.id)?{...c,q:latest.get(c.id).q,follow:latest.get(c.id).follow}:c;

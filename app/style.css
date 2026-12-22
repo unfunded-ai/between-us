@@ -502,3 +502,5 @@ input.code-box:focus{border-color:#fff;outline:none}
 /* Pinball runs in a frame under the arcade heading and fills the space below it. */
 .ball-stage.pinball-stage{padding:0}
 .pinball-stage iframe{flex:1;min-height:0;width:100%;border:0;display:block;background:#000}
+/* Made by unfunded.ai, at the bottom of Settings */
+.credit{text-align:left;font-size:14px;color:#8E8E93}.credit a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;padding:12px 4px;margin:0 -4px}

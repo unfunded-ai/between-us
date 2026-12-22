@@ -27,15 +27,18 @@ Nothing to install. Play it right now at [unfunded.ai/between-us/try](https://un
 - **Arcade, for one.** Six games: four classic arcade games with four levels each, Labyrinth and Pinball. In Labyrinth, tilt your phone to roll the ball into the ring. Tap Cheat mode to see the route, or drag on the board or use arrow keys. Pinball has two tables, Rocket Club and Orbital, with a flipper under each thumb. Every game keeps your best.
 - **Brain gym.** One hundred and fifty puzzles on three levels, each with two hints and then the answer.
 
-No account, no ads, no tracking, no subscription. When two phones share a game, only the card or the board and the players' names pass through the relay for that game, and they are deleted afterwards.
+No account, no ads, no subscription. When two phones share a game, only the card or the board and the players' names pass through the relay for that game, and they are deleted afterwards.
 
 ## What is here
 
 - `app/` is the whole game: plain HTML, CSS and JavaScript, no build step. Serve the folder from any web host and open it on a phone.
 - `relay/` is the small Cloudflare Worker that lets several phones share one game. It answers at `sync.php`, beside the app (see `relay/wrangler.toml`). It keeps no record of what passes through, and a room disappears when the game ends.
+- On unfunded.ai itself, Cloudflare counts page views, without cookies, and opening the game asks for one empty address (`/opened/between-us`), so the openings can be counted. Nothing about you or your game is in it. A copy anywhere else does neither. How unfunded.ai counts: [Privacy](https://unfunded.ai/license/#privacy).
+
+The cards, mysteries, puzzles, games and sounds were made for this app. Many of the riddles are old ones that belong to everybody.
 
 ---
 
 <p align="center"><a href="https://unfunded.ai/between-us/"><b>unfunded.ai/between-us</b></a> · <a href="https://unfunded.ai/apps/">All the apps</a> · <a href="https://unfunded.ai/journal/">Journal</a> · <a href="LICENSE">License</a></p>
 
-<p align="center">Free for personal use (PolyForm Noncommercial 1.0.0): read it, change it, share it, just don't sell it.<br>Made at <a href="https://unfunded.ai"><b>unfunded.ai</b></a>. Real software by one person.</p>
+<p align="center">Free for personal use (PolyForm Noncommercial 1.0.0): read it, change it, share it, just don't sell it.<br>Made at <a href="https://unfunded.ai"><b>unfunded.ai</b></a>. Real software by one person. AI writes the code: <a href="https://unfunded.ai/about/">how it is made</a>.</p>

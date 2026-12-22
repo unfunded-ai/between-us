@@ -1,4 +1,4 @@
-# Between Us relay. Local testing only until the routes below are switched on by hand.
+# Between Us relay. Put your own address in the routes line below before you deploy it.
 name = "between-us-relay"
 main = "src/index.js"
 compatibility_date = "2026-07-01"
@@ -7,7 +7,6 @@ preview_urls = false
 
 # Where the relay answers: put it on the address of your copy of the app, at .../sync.php, for example
 # routes = [ { pattern = "example.com/between-us/sync.php*", zone_name = "example.com" } ]
-routes = [ { pattern = "preview.boing.land/between-us/try/sync.php*", zone_name = "boing.land" }, { pattern = "boing.land/between-us/try/sync.php*", zone_name = "boing.land" }, { pattern = "unfunded.ai/between-us/try/sync.php*", zone_name = "unfunded.ai" } ]
 
 # No logs of what passes through: the relay keeps no record of requests.
 [observability]
