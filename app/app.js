@@ -300,7 +300,7 @@ function renderGame(){
   const names=data.game.settings.players,asker=names[entry.turn],answerer=names[(entry.turn+1)%names.length];
   const action=isAction(entry),cat=entry.card.category;
   const one=!!data.game.settings.oneReader;
-  $('turn-label').textContent=cat==='guess'?`${answerer} guesses ${asker}`:action?(one?`${answerer}’s ${cat==='challenges'?'challenge':'dare'}`:`${asker} ${cat==='challenges'?'challenges':'dares'} ${answerer}`):one?`${answerer}’s turn`:`${asker} asks ${answerer}`;
+  $('turn-label').textContent=cat==='guess'?`${answerer} guesses ${asker}`:action?(one?`${answerer}’s ${cat==='challenges'?'challenge':'dare'}`:`${asker} ${cat==='challenges'?'challenges':'dares'} ${answerer}`):one?`${answerer}’s turn`:`${asker} asks, ${answerer} answers`;
   $('category-label').textContent=entry.follow?(cat==='riddles'?'The answer':'A little deeper'):categoryName(cat);
   $('deck').hidden=true;$('question-face').hidden=false;
   setQuestion($('question'),shownText(entry));renderGuess();fitQuestion();
@@ -466,11 +466,11 @@ async function openShare(){
  const row=codeRow();row.setAttribute('aria-label',`Code ${data.share.code.split('').join(' ')}`);
  for(const digit of data.share.code){const box=document.createElement('span');box.className='code-box';box.textContent=digit;box.setAttribute('aria-hidden','true');row.append(box);}
  const status=document.createElement('p');status.id='share-status';status.className='copy share-status';status.setAttribute('role','status');status.textContent=shareStatus();
- body.append(row,copy('The others open Between Us, tap “Join a game” and type it in.'),status);
+ body.append(row,copy('The others open Between Us, tap “Join a friend’s game” and type it in.'),status);
  body.append(button('Stop sharing',()=>{const room=data.share;data.share=null;followers=0;clearTimeout(pushTimer);persist();stopRoom(room);closeSheet();toast('Sharing has stopped.');}));
 }
 function openJoin(){
- const body=sheet('Join a game');$('sheet').classList.add('top');
+ const body=sheet('Join a friend’s game');$('sheet').classList.add('top');
  body.append(copy('Type the code shown on the other phone.'));
  const row=codeRow();row.setAttribute('role','group');row.setAttribute('aria-label','Game code');
  const boxes=Array.from({length:4},(_,i)=>{const box=document.createElement('input');box.className='code-box';box.type='text';box.inputMode='numeric';box.pattern='[0-9]*';box.maxLength=1;box.placeholder='•';box.autocomplete=i?'off':'one-time-code';box.setAttribute('aria-label',`Digit ${i+1} of 4`);row.append(box);return box;});

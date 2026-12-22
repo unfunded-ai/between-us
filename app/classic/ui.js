@@ -295,7 +295,7 @@ async function openCode(){
  const row=el('div','code-row');row.setAttribute('aria-label',`Code ${room.code.split('').join(' ')}`);
  for(const digit of room.code){const box=el('span','code-box');box.textContent=digit;box.setAttribute('aria-hidden','true');row.append(box);}
  const status=host.copy(store?.guest?'The other phone has joined.':'No other phone has joined yet.');status.classList.add('share-status');status.id='classic-pair';status.setAttribute('role','status');
- body.append(row,host.copy('The other player opens Between Us, taps “Join a game” and types it in.'),status);
+ body.append(row,host.copy('The other player opens Between Us, taps “Join a friend’s game” and types it in.'),status);
  // Which of the two players holds this phone. Remembered on the phone, so it is asked only once.
  const two=setupNames();
  if(two[0]!==two[1]){
